@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="box small">
+    <h2>Edit profile</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Bio (max 160 characters)</label>
+        <textarea name="bio" rows="3" maxlength="160">{{ profile.bio }}</textarea>
+        <button type="submit">Save</button>
+        <a href="{% url 'profile' user.username %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

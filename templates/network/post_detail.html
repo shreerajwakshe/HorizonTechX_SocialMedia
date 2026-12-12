@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Post by @{{ post.user.username }}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+    {% include "network/_post.html" %}
+
+    <div class="box">
+        <h3>Comments ({{ comments|length }})</h3>
+
+        {% for comment in comments %}
+            <div class="comment">
+                <a class="name" href="{% url 'profile' comment.user.username %}">@{{ comment.user.username }}</a>
+                <span class="time">{{ comment.created_at|timesince }} ago</span>
+                <p>{{ comment.text }}</p>
+            </div>
+        {% empty %}
+            <p>No comments yet. Be the first to comment!</p>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'add_comment' post.id %}" class="comment-form">
+            {% csrf_token %}
+            <input type="text" name="text" maxlength="200" placeholder="Write a comment..." required>
+            <button type="submit">Comment</button>
+        </form>
+        {% else %}
+            <p><a href="{% url 'login' %}">Login</a> to comment.</p>
+        {% endif %}
+    </div>
+
+    <p><a href="{% url 'home' %}">← Back to home</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="narrow">
+
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'create_post' %}" class="box">
+        {% csrf_token %}
+        <textarea name="content" id="post-content" rows="3" maxlength="280" placeholder="What's on your mind, {{ user.username }}?"></textarea>
+        <div class="row">
+            <span class="counter"><span id="char-count">0</span>/280</span>
+            <button type="submit">Post</button>
+        </div>
+    </form>
+
+    <div class="tabs">
+        <a href="{% url 'home' %}" class="{% if feed != 'following' %}active{% endif %}">All posts</a>
+        <a href="{% url 'home' %}?feed=following" class="{% if feed == 'following' %}active{% endif %}">Following</a>
+    </div>
+    {% else %}
+    <div class="box">
+        <h2>Welcome to Horizon Connect</h2>
+        <p><a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">create an account</a> to post, like, comment and follow people.</p>
+    </div>
+    {% endif %}
+
+    {% for post in posts %}
+        {% include "network/_post.html" %}
+    {% empty %}
+        <div class="box"><p>No posts yet.{% if feed == 'following' %} Follow some people from the <a href="{% url 'people' %}">People</a> page.{% endif %}</p></div>
+    {% endfor %}
+
+</div>
+{% endblock %}

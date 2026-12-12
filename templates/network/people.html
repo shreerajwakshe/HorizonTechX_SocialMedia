@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}People{% endblock %}
+
+{% block content %}
+<div class="narrow">
+    <h1>People</h1>
+
+    <form method="get" class="search-form">
+        <input type="text" name="q" placeholder="Search by username..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% for person in users %}
+    <div class="box person">
+        <a href="{% url 'profile' person.username %}" class="avatar">{{ person.username|slice:":1"|upper }}</a>
+        <div class="grow">
+            <a class="name" href="{% url 'profile' person.username %}">@{{ person.username }}</a>
+            <div class="time">{{ person.followers.count }} followers · {{ person.posts.count }} posts</div>
+        </div>
+
+        {% if user.is_authenticated and person != user %}
+            <form method="post" action="{% url 'follow_toggle' person.username %}">
+                {% csrf_token %}
+                {% if person.id in following_ids %}
+                    <button class="gray">Unfollow</button>
+                {% else %}
+                    <button>Follow</button>
+                {% endif %}
+            </form>
+        {% endif %}
+    </div>
+    {% empty %}
+        <p>No users found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

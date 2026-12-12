@@ -1,0 +1,31 @@
+<div class="post">
+    <div class="post-head">
+        <a href="{% url 'profile' post.user.username %}" class="avatar">{{ post.user.username|slice:":1"|upper }}</a>
+        <div>
+            <a class="name" href="{% url 'profile' post.user.username %}">@{{ post.user.username }}</a>
+            <span class="time">{{ post.created_at|timesince }} ago</span>
+        </div>
+    </div>
+
+    <p class="content">{{ post.content|linebreaksbr }}</p>
+
+    <div class="post-actions">
+        {% if user.is_authenticated %}
+            <button class="like-btn {% if post.liked %}liked{% endif %}" data-url="{% url 'like_post' post.id %}">
+                <span class="heart">{% if post.liked %}♥{% else %}♡{% endif %}</span>
+                <span class="count">{{ post.like_count }}</span>
+            </button>
+        {% else %}
+            <span class="like-static">♡ {{ post.like_count }}</span>
+        {% endif %}
+
+        <a class="comment-link" href="{% url 'post_detail' post.id %}">💬 {{ post.comment_count }}</a>
+
+        {% if post.user == user %}
+            <form method="post" action="{% url 'delete_post' post.id %}" class="confirm-form inline right" data-message="Delete this post?">
+                {% csrf_token %}
+                <button class="link-btn delete">Delete</button>
+            </form>
+        {% endif %}
+    </div>
+</div>

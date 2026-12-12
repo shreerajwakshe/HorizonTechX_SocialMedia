@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}@{{ profile_user.username }}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+
+    <div class="box profile-head">
+        <div class="avatar big">{{ profile_user.username|slice:":1"|upper }}</div>
+        <div class="profile-info">
+            <h2>@{{ profile_user.username }}</h2>
+            <p class="bio">{% if profile.bio %}{{ profile.bio }}{% else %}No bio yet.{% endif %}</p>
+
+            <div class="stats">
+                <span><b>{{ posts|length }}</b> posts</span>
+                <span><b>{{ followers_count }}</b> followers</span>
+                <span><b>{{ following_count }}</b> following</span>
+            </div>
+
+            {% if user.is_authenticated %}
+                {% if user == profile_user %}
+                    <a class="btn" href="{% url 'edit_profile' %}">Edit profile</a>
+                {% else %}
+                    <form method="post" action="{% url 'follow_toggle' profile_user.username %}">
+                        {% csrf_token %}
+                        {% if is_following %}
+                            <button class="gray">Unfollow</button>
+                        {% else %}
+                            <button>Follow</button>
+                        {% endif %}
+                    </form>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <h3>Posts</h3>
+    {% for post in posts %}
+        {% include "network/_post.html" %}
+    {% empty %}
+        <div class="box"><p>No posts yet.</p></div>
+    {% endfor %}
+
+</div>
+{% endblock %}
