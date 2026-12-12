@@ -1,4 +1,6 @@
 # HorizonTechX_SocialMedia
+Mini social media platform built with Django: profiles, posts, comments, likes and follow system. Horizon TechX Full Stack internship.
+# HorizonTechX_SocialMedia
 
 Social Media Platform - Full Stack Development Internship (Horizon TechX), Task 2
 
